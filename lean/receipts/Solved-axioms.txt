@@ -1,0 +1,9 @@
+Declared axiom HR.Fixed.schedule_accepted._native.native_decide.ax_1 in HR.Evaluated with type decide
+    (HR.Fixed.checkSchedule HR.Fixed.Witness.commands = true) =
+  true
+Modules 86, declarations 3208
+Additional axioms [HR.Fixed.schedule_accepted._native.native_decide.ax_1], users [HR.Fixed.schedule_accepted._native.native_decide.ax_1,
+ HR.Fixed.schedule_accepted,
+ HarmonicPacking.one_based_packing,
+ HarmonicPacking.unit_square_packing]
+AXIOMS PASS

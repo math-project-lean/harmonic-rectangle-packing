@@ -1,0 +1,8 @@
+Reviewing 3 local modules against 6 external imports
+ok HarmonicPacking 42 declarations 47 ms
+ok HR.Realization 21 declarations 89 ms
+ok HR.Geometry 8 declarations 47 ms
+DECLARATIONS 71 THEOREMS 40 REPLAYED 71
+LOCAL_AXIOMS #[]
+PAIRED_COMPILER_RECURSIONS 0 #[]
+KERNEL PASS

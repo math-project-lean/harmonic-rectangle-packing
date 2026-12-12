@@ -1,0 +1,48 @@
+import Lean
+IMPORT_LINE
+
+open Lean
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+run_cmd do
+  let e ← getEnv
+  let mut count : Nat := 0
+  let mut decls : Nat := 0
+  let mut affected : Array Name := #[]
+  let mut axioms : Array Name := #[]
+  let mut outside : NameSet := {}
+  for m in e.header.moduleNames, data in e.header.moduleData do
+    if m == `HarmonicPacking || (`HR).isPrefixOf m then
+      count := count+1
+      for ci in data.constants do
+        decls := decls+1
+        for (n, goal) in [(`HarmonicPacking.unit_square_packing, `HarmonicPacking.UnitSquareQuestion),
+                          (`HarmonicPacking.one_based_packing, `HarmonicPacking.GeometricConclusion)] do
+          if ci.name == n then
+            unless ci.type == mkConst goal && ci.levelParams.isEmpty && ci.isTheorem do
+              throwError "Unexpected theorem signature {ci.name}"
+        if let .axiomInfo _ := ci then
+          unless m == `HR.Evaluated do throwError "Local axiom {ci.name}"
+          let deps := ci.getUsedConstantsAsSet
+          unless deps.contains (`HR.Fixed.checkSchedule) && deps.contains (`HR.Fixed.Witness.commands) do
+            throwError "The finite axiom does not refer to the closed schedule"
+          axioms := axioms.push ci.name
+          logInfo m!"Declared axiom {ci.name} in {m} with type {ci.type}"
+        let ds ← collectAxioms ci.name
+        for d in ds do
+          if d != `Classical.choice && d != `Quot.sound && d != `propext then
+            outside := outside.insert d
+            affected := affected.push ci.name
+            unless m == `HR.Evaluated || m == `HR.Solved do
+              throwError "Disallowed dependency {d} of {ci.name} in {m}"
+  unless count == MODULE_NUMBER do throwError "Wrong closure size {count}"
+  unless axioms.size == (if NATIVE_ENABLED then 1 else 0) do
+    throwError "Wrong local axiom set {axioms}"
+  unless outside.toArray == axioms do
+    throwError "Wrong external axiom set {outside.toArray}"
+  logInfo m!"Modules {count}, declarations {decls}"
+  logInfo m!"Additional axioms {axioms}, users {affected}"
+  logInfo "AXIOMS PASS"
+

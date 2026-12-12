@@ -1,0 +1,857 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=22pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{12293B}
+\definecolor{teal}{HTML}{116861}
+\definecolor{muted}{HTML}{496372}
+\definecolor{ruleline}{HTML}{BFD0D1}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Packing all reciprocal rectangles into the unit square},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Reciprocal rectangles in a square}
+\fancyhead[R]{\sffamily\footnotesize\color{teal}MEIR--MOSER \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleline}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{teal}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\color{teal}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .7ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex}{.8ex}
+\setlength{\emergencystretch}{2em}
+\linespread{1.03}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Rounding lemma}
+\newtheorem*{prop}{Extension proposition}
+\begin{document}
+\thispagestyle{empty}
+\color{ink}
+\noindent{\small\sffamily\bfseries\color{teal}DISCRETE GEOMETRY \hfill 12 DECEMBER 2026}\par
+\vspace{5mm}
+\noindent{\sffamily\fontsize{23}{26}\selectfont\bfseries
+Packing all reciprocal rectangles\\ into the unit square}\par
+\vspace{1mm}
+\noindent{\color{ruleline}\rule{\linewidth}{0.8pt}}
+
+\noindent\textbf{Abstract.}
+We give a computer-assisted construction for the rectangle problem of
+Meir and Moser. We certify the complement of a finite packing by sorting
+its rectangular gaps into height intervals. A uniform bound on the total
+width in sixteen consecutive intervals controls both the demand for labels
+and the area that can remain unavailable. We round fractional allocations
+of labels while also controlling the distribution of the gaps they create.
+A second rounding argument, with a potential assigned to the ends of rows,
+keeps these contributions within the same budget. The infinite extension
+is proved by induction. Only the starting configuration requires a large
+computation.
+
+\begin{theorem}
+For each integer $n\ge1$ take one rectangle $R_n$ with sides $1/n$
+and $1/(n+1)$. There are translations and right-angle rotations placing all
+of them in $[0,1]^2$ with pairwise disjoint interiors.
+\end{theorem}
+
+The problem originates in \cite{MM}. The area identity
+$\sum_{n\ge m}1/(n(n+1))=1/m$ implies that a packing as in the theorem
+leaves a set of measure zero. Boundary contacts are allowed. No assertion
+is made about covering every point.
+
+Two ingredients of the construction have precedents. The staggered grids
+of \cite[\S3]{Tao} suggest a way to reduce the width of gaps created by
+the prefix. The use of rows, the distinction between principal gaps and
+row ends, and the allocation of labels over windows are inspired by
+\cite{Jiang}. The latter paper treats sufficiently late tails in single
+equal-area squares. Large finite packings, for example \cite{ZJ}, pose
+a different extension problem since their complements have many components.
+We give the arguments needed here in full.
+
+The cutoff below is chosen for the \emph{shape of the remaining space}.
+In the prefix, we accumulate a subsequence of unused labels while attending
+to older gaps. We embed this subsequence in grids. For the tail, the proof
+will give one recursive sequence of placements, keeping all earlier
+rectangles fixed. All decimal constants in inequalities are exact rationals.
+
+\section{Height bins and the input to the extension}
+
+Write
+\[
+ M=2^{33},\quad T=1/M,\quad J=45000,\quad J_*=J-19,\quad B=TJ^3,
+ \qquad b_j=B/j^3 .
+\]
+We use height bins $I_j=(b_{j+1},b_j]$. In local coordinates a \emph{row}
+is a free rectangle of width $W$ and height $H\le W$, assigned to the
+bin containing $H$. We can interchange the local axes. We distinguish
+ordinary rows, split rows obtained from row ends, and main rows cut
+directly from a reservoir. For ordinary and split rows we have $j\ge J$.
+Main rows are allowed to start at $J_*$.
+
+For a family of ordinary or split rows define the load
+\begin{equation}
+ F_\ell=\sum_{j=\ell}^{\ell+15}\frac{j}{48}
+              \sum_{H\in I_j} W,\qquad \ell\ge J. \label{eq:F}
+\end{equation}
+Each row, once introduced, is counted permanently, including after it
+is filled. Each physical occurrence counts once. Main rows themselves
+are excluded, but their offspring count.
+
+\begin{prop}
+Suppose that a packing of $R_1,\ldots,R_{M-1}$ admits a rectangular
+partition of its complement, up to shared boundaries, into the following:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item A reservoir $P$ of sides $x_0\le y_0$ with
+$x_0\ge0.4\sqrt T$, $y_0\le 2\sqrt T$, and $x_0y_0\le0.55T$.
+\item Initial ordinary rows with $60.4T/J<H\le T$ and
+$F_\ell\le0.87$ for every $\ell\ge J$.
+\item Initial end pieces with short side at most $T$.
+\end{itemize}
+For the initial end pieces and the ends left by filling all initial
+ordinary rows once by the rule in Section~2, suppose the sums of long
+and short sides respectively are bounded by
+\begin{equation}
+ R_A\le0.010,\qquad S_A\le0.006. \label{eq:A}
+\end{equation}
+The bounds must hold for every permitted choice of labels. Then the
+packing extends to the full sequence.
+\end{prop}
+
+We prove this proposition first. The verification of its hypotheses is
+in Section~9. The prospective cost in \eqref{eq:A} is a bound on future
+cuts. It never enters the geometric accounting as extra free area.
+
+
+\section{Geometry of a row}
+
+For $n\ge M$, write $w_n=1/n$, $y_n=1/(n+1)$. Label $n$ belongs to
+\emph{tile bin} $k$ if $y_n\in I_k$. Thus $k\ge J$. A non-main row $r$
+in bin $j$ must receive
+\begin{equation}
+ m_r=\floor{W/H}\quad\text{distinct labels from tile bins}\quad
+             j+4,\ldots,j+19. \label{eq:quota}
+\end{equation}
+The number $N_j$ of eligible labels satisfies, for $j\ge J$,
+\begin{equation}
+ N_j\ge\frac{(j+20)^3-(j+4)^3}{B}-1
+ \ge \frac{48(j+1)^3}{Bj},\qquad
+ \frac{m_r}{N_j}\le\frac{jW}{48}. \label{eq:capacity}
+\end{equation}
+Indeed $48[(j+4)^2-(j+1)^3/j]>B$, and $1/H<(j+1)^3/B$.
+If \eqref{eq:F} is bounded by $0.98$, the sum of uniform fractional
+requests at any one label is therefore at most $0.98$. A window that
+starts before $J$ can be bounded by the window starting at $J$.
+
+A label in tile bin $k$ used in the reservoir is given a nominal row bin
+$j=k-d$, where $4\le d\le19$, and row height $H=b_j$. We specify how
+to cut such rows in Section~8. In every case
+$w_n\le b_{j+4}/(1-b_{j+4})<b_{j+1}$ by $(j+4)^3-(j+1)^3>B$.
+
+Stack the assigned tiles side by side on the base of the row. A new
+ordinary row, or principal gap, of width $w_n$ and height $g=H-y_n$
+is left above each one. We will use
+\begin{equation}
+ \frac{9B}{(j+4)^4}\le g\le\frac{60B}{j^4},\qquad
+ \frac{g}{H}\le\frac{60}{j}<0.00135,\qquad
+ g\le0.00134 M^{1/3}n^{-4/3}. \label{eq:g}
+\end{equation}
+For the first bounds, integrate $3B/u^4$ over $[j+1,j+4]$ and
+$[j,j+20]$ respectively. For the second use
+$1-b_{j+20}/b_j\le60/j$. The last follows from $y_n>b_{j+20}$ and
+$(60/J)(1+20/J_*)^4<0.00134$. Thus $0<g<w_n$. More precisely
+$g\le60(J/J_*)^4T/J<60.11T/J$, so a window of sixteen height bins
+cannot contain both a new and an initial ordinary row:
+$60.4/60.11>(1+16/J)^3$.
+
+\begin{center}
+\begin{minipage}{.89\linewidth}
+\centering\includegraphics[width=\linewidth]{row.pdf}\\
+\small\color{muted}A row with labels 12 through 16, principal gaps $G$ and end $E$.
+\end{minipage}
+\end{center}
+
+For a non-main row the end has dimensions $H$ and $e$, where
+\begin{equation}
+ 0<e=W-\sum w_n\le H\{W/H\}+(60/j)W. \label{eq:e}
+\end{equation}
+Here $\{x\}=x-\floor{x}$. This follows from
+$(1-60/j)H\le y_n<w_n<H$ and \eqref{eq:quota}. All these cuts
+are exact partitions, including the end.
+
+\section{A rounding lemma}
+
+\begin{lemma}
+Suppose finitely many variables in $[0,1]$ are partitioned into sets
+with integral sums. Let $C$ be a finite matrix with one column per
+variable, each column of $\ell^1$ norm at most $D$. One can round the
+variables to zeros and ones, preserving every set sum, and changing
+each coordinate of the matrix product by at most $2D$.
+\end{lemma}
+\begin{proof}
+Fix integral variables. Among the $f>0$ fractional variables, each
+nonempty set has at least two members. Fewer than $f/2$ matrix rows
+have absolute sum on the fractional columns strictly greater than $2D$
+(the case $D=0$ is immediate). Preserve just these rows and the at most
+$f/2$ set sums and move along a nonzero null direction until another
+variable hits a bound. Once a row is dropped, its remaining absolute
+sum is at most $2D$, bounding its total further change.
+\end{proof}
+
+All averages below specify fractional vectors to round. We shall not
+require simultaneous success of an infinite sequence of random trials.
+
+\section{Order of decisions}
+
+Set $q_0=J_*$, $q_{i+1}=\lceil1.02q_i\rceil$. Stage $i$ consists of
+the bins $q_i,\ldots,q_{i+1}-1$, both for rows and for labels. Put
+$t_i=b_{q_i}$. We have $1.02\le q_{i+1}/q_i<1.0201$. At planning
+stage $i$ perform the following in order.
+\begin{enumerate}
+\item Make the first assignment of Section~5 for the non-main rows
+of stage $i$. Their tile bins lie in stages $i,i+1$.
+\item Make the second assignment for the labels of stage $i$.
+All requests for them are already known since $j\le k-4$.
+\item If $i\ge1$, carry out \emph{physical stage $i-1$}. All labels
+for those rows are now decided, including main labels. Fill the rows
+in increasing order of their nominal bin $j$. Record the new ordinary
+rows. At the end of the physical stage split its end pieces in a
+single batch as in Section~7. Include the initial end pieces in the
+batch of physical stage zero.
+\end{enumerate}
+The short side of each end piece of physical stage $i$ is at most
+$t_i$, including those from the reservoir. Its split rows have heights
+at most $0.88t_i$, and the same bound holds for new ordinary rows
+by \eqref{eq:g}. Since $0.88(1.0201)^6<1$, these heights are below
+$b_{q_{i+2}}$. Thus the new rows can first request labels in a row
+stage whose first assignment has not yet been made. None of the
+decisions already taken has to be revisited.
+
+
+\section{Joint rounding of the assignment and the output}
+
+Consider a finite construction history in which the fractional requests
+at each label at each first assignment have been at most $0.98$.
+We will show that this bound persists.
+
+Partition each tile bin into groups of 1024 to 2047 labels. This is
+possible since the number of labels in each bin is at least
+$3M/J-2>570000$. No group straddles a bin boundary.
+
+Associate with putting label $n$ in a row of height $H$ a vector with
+one nonzero entry: $w_n$ in the bin containing $H-y_n$. This is the
+width of the new ordinary row. The \emph{default vector} for a label
+in bin $k$ is the average of its vectors for main heights $b_{k-d}$,
+$4\le d\le19$. In each finite decision only finitely many vector
+coordinates are involved.
+
+\subsection{From positions in rows to groups of labels}
+
+Give each of the $m_r$ positions of row $r$ a uniform fractional
+allocation on its $N_j$ eligible labels. Thus each eligible group of
+size $a'$ has weight $a'/N_j$ at that position. Associate with the
+choice of this group the following two sets of coordinates:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item The mean output vector of the row over the group, minus the
+mean default vector over the same group.
+\item A 2 in the coordinate counting allocations to that group,
+zeros for the other groups.
+\end{itemize}
+For a whole row stage $i$, divide the first set of coordinates by
+$1.002t_i$. This bounds each relevant label width. The resulting
+column norm is at most $2+2=4$. Apply the rounding lemma with a set
+sum of 1 on the choices for each position. This preserves all row
+counts, changes the number sent to each group by at most 4, and changes
+each output coordinate by at most $8\cdot1.002t_i$ in the original
+units.
+
+At most two row stages can request a given group. Hence a group of size
+$a'$ receives at most $0.98a'+8\le a'$ positions. Supply as many default
+positions as necessary to make exactly $a'$. Subtracting the defaults
+in the first set of coordinates accounts for what is displaced by an
+assignment to a real row.
+
+\subsection{From groups to individual labels}
+
+Work simultaneously on every group of a single tile stage $i$.
+Initially each position is spread uniformly over its group. Split each
+group into two halves as equal in size as possible. For every position
+start with its left choice variable equal to the fraction of labels in
+the left half. Their sum within the group is the integer size of the
+left half. Use as coefficient vector for this variable the difference
+between the mean output on the left and that on the right. For default
+positions still use the default vectors.
+
+After normalization by $1.002t_i$ the column norm is at most 2, so the
+rounding lemma gives the correct number on both sides with error at most
+$4\cdot1.002t_i$ per output coordinate. Split again, processing all
+groups at a given depth in one application of the lemma. At most 11
+levels suffice to give a bijection with the actual labels. Finally
+round the 16 choices of nominal height for each remaining default label
+in this stage, with one set sum of 1 per label and normalized column
+norm at most 1. The total coordinate error of the second assignment
+is at most $46\cdot1.002t_i$.
+
+\subsection{Comparison at any finite time}
+
+Include in a comparison table every tile bin in the complete windows
+of the rows that have passed the first assignment. Include also every
+bin of every completed second assignment. Use the actual positions
+in bins that have undergone the second assignment. In the remaining
+groups include all first assignments so far and fill unused positions
+with defaults. There use the fractional averages over the group with
+uniform main heights for defaults. This last convention commits no
+future geometrical decisions.
+
+More explicitly, let $\mathcal A$ be the labels in the table, $B_n$
+their default vectors, $D_r$ the full set of eligible labels for a row $r$
+in the first assignments made so far, and $V_{rn}$ the output for placing
+$n$ in $r$. Write $p_r=m_r/|D_r|$. The table total is
+\[
+ \sum_{n\in\mathcal A} B_n
+ +\sum_r p_r\sum_{n\in D_r}(V_{rn}-B_n)
+ +\sum_i\varepsilon_i^{(1)}+\sum_i\varepsilon_i^{(2)} .
+\]
+The first two sums give the fractional table. Adding the first-assignment
+errors gives the actual group allocations averaged within their groups.
+The second-assignment errors convert completed groups to the individual
+label and height choices. This is an identity along the given finite
+history, even though previously selected labels influence the heights of
+later rows. No signed error is restricted to part of a window.
+
+Every gap already created is included, and unused positions contribute
+nonnegative vectors. Hence the table bounds the recorded output
+coordinatewise. The absolute error from both assignments at stage $i$
+in any one output bin is bounded by
+\begin{equation}
+ 58\cdot1.002t_i. \label{eq:error}
+\end{equation}
+Here $8+46=54$ would suffice. An error is zero if the bin cannot be
+reached by any of the relevant choices.
+
+\section{Bounding the output of principal gaps}
+
+For a fixed window set
+\[
+ x=b_{\ell+16},\quad z=b_\ell,\quad \Delta=z-x,\qquad
+ L=\frac{48}{\ell+15},\qquad \ell\ge J.
+\]
+Its load is bounded by its total width divided by $L$.
+
+\subsection{The fractional term}
+
+The fractional mass per label of row $r$ in an eligible bin $k$ is
+$p_r=m_r/N_j$. The remaining mass $\pi_k=1-\sum_r p_r$ is nonnegative
+and constant within the bin. In the fractional table, charge the total
+output of a row in $(x,z]$ equally to its sixteen eligible input bins.
+This is an accounting identity, independent of where the contributing
+labels occur in the window.
+
+Consider a row whose output is charged to $k$. Over its full window
+the $y_n$ are greater than $b_{k+16}$, so their spacing is at least
+$b_{k+16}^2$. Thus at most $\Delta/b_{k+16}^2+1$ of these heights give
+$x<H-y_n\le z$. Each corresponding width is at most $b_{k-19}$.
+
+For the default mass in bin $k$, consider the values $b_{k-d}-y_n$
+over \emph{all} $4\le d\le19$ and all labels in this bin. For fixed $d$
+the same spacing bound holds. For successive $d$, the ranges are
+separated by at least
+\[
+ (b_{k-4}-b_{k-3})-(b_k-b_{k+1})
+ \ \ge\ \frac{48B}{(k+1)^5}\ >\ b_{k+1}^2.
+\]
+The first bound integrates the second derivative of $B/u^3$ over
+intervals of lengths 4 and 1. The last uses $48(k+1)>B$.
+Hence the same counting bound applies just once for all sixteen shifts.
+
+The weight on the row calculation is $p_r/16$, that on the default
+calculation is $\pi_k/16$, and the numerators sum to 1. The total
+charge to $k$ is at most
+\begin{equation}
+ \frac{b_{k-19}}{16}\left(\frac{\Delta}{b_{k+16}^2}+1\right)
+ \le\frac1{16}\left(1.004\frac{\Delta}{b_k}+1.002 b_k\right).
+ \label{eq:charge}
+\end{equation}
+Here $(1-19/J)^{-3}(1+16/J)^6<1.004$.
+
+For every bin $k$ charged by an output of a given row, even if that
+output comes from another bin, \eqref{eq:g} gives
+$9B/k^4\le g\le60.11 B/k^4$. The same holds for defaults. Therefore a
+positive charge requires
+\begin{equation}
+ u=(9B/z)^{1/4}\le k\le v=(60.11B/x)^{1/4},\qquad k\ge J .
+ \label{eq:support}
+\end{equation}
+Assume this range is nonempty. Summing the first term of \eqref{eq:charge}
+uses $\sum k^3\le((v+1)^4-u^4)/4$. Since
+$\Delta/(xL)<1.0007$, $x/z>0.9989$ and $(1+1/v)^4<1.0001$, this sum
+divided by $L$ is bounded by
+\begin{equation}
+ \frac{1.004\cdot1.0007}{64}
+       (60.11\cdot1.0001-9\cdot0.9989)<0.803.
+\end{equation}
+
+\subsection{Integer counts and assignment errors}
+
+Set $U=\max(J,u)$ and $\ell_0=(J^4/9)^{1/3}<770000$. Then
+$\ell\le\ell_0(U/J)^{4/3}$. The second term of \eqref{eq:charge}
+after summation and division by $L$ is at most
+\begin{equation}
+ \frac{1.002 B}{32 L(U-1)^2}\le
+ \frac{1.002 T J}{32(1-1/J)^2}\frac{770015}{48}<0.0027.
+\end{equation}
+
+If a first-assignment error affects this window, a group in some bin
+$k\le j+19$ of a row of the stage must have an option, real or default,
+producing an output in the window. Thus $k$ satisfies
+\eqref{eq:support}. The support condition also holds for the relevant
+tile bins in the second assignment. Consequently in either case
+$q_i\ge(U-19)/1.0201$. The sum of $t_i$ over such stages is at most
+$1.065 T(J/U)^3/(1-1.02^{-3})$. From \eqref{eq:error} the total error
+over sixteen output bins divided by $L$ is at most
+\begin{equation}
+ 58\cdot1.002\cdot16\,
+ \frac{1.065T}{1-1.02^{-3}}\frac{770015}{48}<0.0322 .
+\end{equation}
+
+The last three bounds sum to less than $0.84$. In view of the separation
+in Section~2, each window can contain either new or initial ordinary
+rows, never both. Taking the larger of the two bounds gives
+\begin{equation}
+ \boxed{F_\ell(\text{all ordinary rows})\le0.87.} \label{eq:ordinary}
+\end{equation}
+
+
+\section{The end pieces}
+
+The initial end pieces and the ends coming from ordinary rows and
+reservoir cuts are called roots. Filling a split row produces one end,
+a child of the piece that was split. The principal gaps above the labels
+in that row have already been counted in Section~6, so their eventual
+row ends will be new roots.
+
+Batch together all end pieces produced in physical stage $i$. A piece
+has long side $W$ and short side $s\le t_i$. First cut its long side
+into $p=\lceil W/(20s)\rceil$ equal parts. The resulting widths $w=W/p$
+satisfy $s\le w\le20s$ and $ps\le s+W/20$. For each part separately
+choose heights
+\[
+ h_1=\theta s,\quad h_2=(1-\theta)s,\qquad a=0.12\le\theta\le 1-a=0.88 .
+\]
+The result is two split rows of width $w$ per part. They will be filled
+by \eqref{eq:quota}.
+
+\subsection{Potential for a single output window}
+
+Use $x,z,L$ as in Section~6 and assign to a piece the potential
+\[
+ V_x(W,s)=(A W+C s)\one_{\{s\ge x\}},\qquad A=2.55,\quad C=1.90 .
+\]
+For a row of height $h$ from the split put
+\[
+ D(h,w)=Ah+C h\{w/h\},\qquad \eta=0.00135.
+\]
+By \eqref{eq:e}, the end that will be left has long side at most
+$h+\eta w$ and short side at most both $h$ and $h\{w/h\}+\eta w$.
+Its potential is thus bounded, even before assigning labels, by
+\begin{equation}
+ \one_{\{h\ge x\}}D(h,w)+(A+C)\eta w\,\one_{\{s\ge x\}}.
+ \label{eq:child}
+\end{equation}
+
+With the uniform average over $\theta$, we claim that
+\begin{equation}
+ \E\sum_h\left[\frac wL\one_{\{x<h\le z\}}
+       +D(h,w)\one_{\{h\ge x\}}\right]
+   +2(A+C)\eta W\,\one_{\{s\ge x\}}
+ \ \le\ V_x(W,s). \label{eq:pot}
+\end{equation}
+The sum is over the $2p$ rows produced by this one piece.
+
+If $s<x$ this is immediate. Otherwise set $t=x/s$. For $t>0.88$ the
+expectation vanishes and the claim holds. For $t\le0.88$ the first cost
+in the expectation is bounded by
+$2\Delta W/(0.76 sL)\le2.64t W$. For one part the mean sum of the heights
+at least $x$ is $sR(t)$, with
+\[
+ R(t)=
+ \begin{cases}
+ 1 & 0\le t\le a,\\
+ (0.88^2-t^2)/0.76 & a\le t\le0.88.
+ \end{cases}
+\]
+
+We need a fractional part estimate. For $v\ge1$ and $k=\floor v$,
+\[
+ 2\int_0^1 u\{v/u\}\,du=2v-k-v^2\sum_{n>k}n^{-2}\le0.56 .
+\]
+To see the equality, write $\floor{v/u}$ as a sum of indicators.
+For $n\ge3$, $n^{-2}\ge(n-0.45)^{-1}-(n+0.55)^{-1}$, so the tail
+is at least $1/(k+0.55)$ if $k\ge2$. For $k=1$ it is at least
+$1/4+1/2.55>1/1.56$. Maximize the quadratic in $v$ to obtain the bound.
+Extending the nonnegative integral in $\theta$ to $[0,0.88]$ and using
+$v=w/(0.88s)$ gives
+\[
+ \E\sum_{\nu=1,2}h_\nu\{w/h_\nu\}
+ \le\frac{0.56\cdot0.88^2}{0.76}s<0.58s.
+\]
+Restricting to $h\ge x$ gives the additional bound $sR(t)$.
+
+The left side of \eqref{eq:pot} is consequently at most
+\[
+ 2.64t W+[AR(t)+C\min(0.58,R(t))](s+W/20)+2(A+C)\eta W .
+\]
+For fixed $t$, after dividing by $W$ the proposed inequality is affine
+in $s/W$, so check 0 and 1. At 0 use $A-2.64\cdot0.88=0.2268$.
+At 1 use
+\[
+ A(1-R(t))+0.42C-2.64t
+ \ \ge\ 0.42C-\frac{2.64^2\cdot0.76}{4A}-\frac{Aa^2}{0.76}>0.230,
+\]
+since $1-R(t)\ge(t^2-a^2)/0.76$. Each margin exceeds
+$(A+0.58C)/20+2(A+C)\eta=0.194615$. This proves \eqref{eq:pot}.
+
+\subsection{Simultaneous realization}
+
+For each part cut the $\theta$ interval at every point where either
+height crosses a bin boundary or either $\floor{w/h_\nu}$ changes.
+This partition is finite as $h_\nu\ge as>0$. A midpoint chosen with
+weight proportional to the length of its interval gives exactly the
+required averages, for all bins: the widths are constant there and
+$h_\nu\{w/h_\nu\}$ is affine there.
+
+Apply the rounding lemma to choose one midpoint per part, simultaneously
+for the whole batch of physical stage $i$. For each output bin $j$
+include two coordinates, summing over heights falling into that bin:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item The width $w$ divided by $20\min(t_i,b_j/a)$.
+\item The value $D(h,w)$ divided by $(A+C)b_j$.
+\end{itemize}
+Each of the two heights contributes at most 1 to each of its two
+coordinates, giving column norm at most 4 and discrepancy at most 8.
+
+In the units of the first term of \eqref{eq:pot}, the total error in
+a fixed target window over all stages is bounded, using
+$\min(t_i,b_j/a)\le t_i^{2/3}(b_j/a)^{1/3}$, by
+\begin{equation}
+ \frac{8\cdot16\cdot20}{L}\sum_i t_i^{2/3}(b_\ell/a)^{1/3}
+ \le\frac{8\cdot16\cdot20\,T}{48}
+ \frac{J^3}{J_*^2}\frac{1+15/J}{a^{1/3}(1-1.02^{-2})}<0.0147.
+\end{equation}
+In the other term sum the coordinates having $h\ge x$.
+No midpoint hits a boundary. Outputs have $j\ge q_i$, so the total
+error is at most
+\begin{equation}
+ 8(A+C)\sum_i\sum_{j\ge q_i} b_j
+ \le \frac{8(A+C)B}{2(J_*-1)^2(1-1.02^{-2})}<0.0025,
+\end{equation}
+using $q_i-1\ge1.02^i(J_*-1)$.
+
+Sum \eqref{eq:pot} for these actual cuts with the stated errors.
+Each non-root potential on the right is paid once by the corresponding
+bound \eqref{eq:child} on the left for its parent. An unused prospective
+bound is nonnegative. The argument applies to every finite history.
+If $R,S$ bound the sums of long and short sides of roots respectively,
+then
+\begin{equation}
+ \boxed{ F_\ell(\text{all split rows})\le 2.55R+1.90S+0.0172. }
+ \label{eq:ends}
+\end{equation}
+This remains true if the final physical stage is interrupted and we
+make just one last batch out of the pieces already produced in that
+stage.
+
+\section{The reservoir and completion of the induction}
+
+\subsection{Columns of equal width}
+
+Begin with $P$ of width $x_0$ and height $y_0$. Partition it into columns
+of width
+\[
+ v_0=x_0/\lceil x_0/U_0\rceil,\qquad U_0=0.8\sqrt{3T/J}.
+\]
+Then $0.98U_0\le v_0\le U_0$. For $d\ge0$ let
+$j_d=\lceil J_*2^{d/2}\rceil$. On reaching each nominal bin $j_d$
+for $d\ge1$, bisect all remaining columns in width. In bin
+$j_d\le j<j_{d+1}$ their width is $v_d=v_0 2^{-d}$, larger than $b_j$
+since $v_0>b_{J_*}$ and $b_{j_d}\le b_{J_*}2^{-3d/2}$.
+
+For main labels of nominal bin $j$, cut a strip of height $b_j$ from
+a column that can supply it. Pack the labels in order across the strip
+until the next one would not fit, then continue in a new strip. Each
+strip fits at least one label. The gaps above the labels are ordinary
+rows. On every strip except the last in a nonempty bin the unused
+width is less than $b_j$. On the last it is at most $v_d$. These
+ends are roots. On retiring a column with remaining height below
+$b_j$, make its remainder a root as well. Ignore zero-area pieces.
+
+At the start of nominal bin $j$ no label in a tile bin $k<j$ remains
+to be placed. Its nominal row would have come earlier. In particular,
+immediately before bisection the free area is at most
+$b_j/(1-b_j)$, by summing the areas of all labels with
+$1/(n+1)\le b_j$. The sum of column heights decreases by each strip
+height and increases at bisection by the remaining column area divided
+by the old width. Thus the sum of all strip heights so far is at most
+\begin{equation}
+ \frac{0.55T}{v_0}+\sum_{d\ge1}\frac{1.003T\,2^{-3d/2}}{v_{d-1}}
+ \le\left(0.55+\frac{1.003}{2(\sqrt 2-1)}\right)
+       \frac{T}{0.98U_0}<0.00297.
+\end{equation}
+The last-strip widths contribute at most
+\[
+ \sum_{d\ge0}(j_{d+1}-j_d)v_d\le U_0(\sqrt2 J_*+2)<0.00449.
+\]
+Retired columns have disjoint horizontal projections up to endpoints,
+so the sum of their widths is at most $x_0$. The sums of long and short
+sides of roots from this procedure are at most
+$0.00297+0.00449+2\sqrt T<0.0075$ and $0.00297+2\sqrt T<0.003$.
+All bounds concern cuts already made.
+
+\subsection{Ends of ordinary rows}
+
+By \eqref{eq:g}, the sum of heights of new ordinary rows is bounded by
+\[
+ \sum_{n\ge M}0.00134 M^{1/3}n^{-4/3}
+ \le 0.00134(3+1/M)<0.00403.
+\]
+For a new ordinary row in $I_j$ we have
+$60/j\le0.00135(H/T)^{1/3}$ and $W=1/n$ for its generating label $n$.
+Hence for these rows the extra term in \eqref{eq:e} has sum
+\[
+ \sum (60/j)W \le
+ 0.00135(0.00134)^{1/3}M^{4/9}\sum_{n\ge M}n^{-13/9}<0.00046 .
+\]
+The ends of these rows have sums of long and short sides at most
+$0.0045$ and $0.0041$, respectively. Including \eqref{eq:A} and the
+reservoir gives $R\le0.022,\ S\le0.0131$. By \eqref{eq:ordinary} and
+\eqref{eq:ends} we have, uniformly in the window,
+\begin{equation}
+ \begin{aligned}
+ F_\ell(\text{ordinary and split rows})
+ &\le 0.87+2.55\cdot0.022+1.90\cdot0.0131+0.0172\\
+ &=0.96819<0.98 .
+ \end{aligned} \label{eq:final-load}
+\end{equation}
+By \eqref{eq:capacity}, this is enough for the next first assignment.
+
+\subsection{Ruling out exhaustion}
+
+Suppose we need the next strip for bin $j$ but no column can supply
+it. Retire all remaining columns. Split the as-yet unsplit end pieces
+of this last stage as a single hypothetical last batch. The estimate
+\eqref{eq:final-load} applies since its proof used only completed
+cuts and this new batch cannot affect earlier allocations.
+
+The free area is now represented by unused ordinary and split rows.
+A row is filled in one operation, and exhaustion is tested only before
+a new strip. These unused rows have bins at least $u=\max(j,J)$.
+Use \eqref{eq:final-load} in disjoint windows of sixteen bins starting
+at $u$. The area is at most
+\begin{equation}
+ 0.98\cdot48B\sum_{d\ge0}(u+16d)^{-4}
+ \le 0.98(1+48/u)b_u <0.982 b_j.
+\end{equation}
+But every label placed so far was either in the prefix or had $k\le j+19$.
+All labels with $1/(n+1)\le b_{j+20}$ remain. Their area is at least
+$b_{j+20}>0.998 b_j$ by the telescoping sum, since $j+20\ge J+1$
+and $1/b_{J+1}>M+1$. This contradicts the area identity for our exact
+partitions.
+
+Initially the input is finite. Each stage has finitely many labels
+and rows and generates finitely many pieces. Even an end piece with
+very small positive short side is cut into only finitely many parts.
+There can be no first assignment failure by \eqref{eq:final-load} and
+no first geometric failure by the preceding contradiction. Every label
+is eventually assigned exactly once and is placed after finitely many
+stages, without moving any earlier tile. This proves the extension
+proposition. \hfill$\square$
+
+
+\section{The finite construction}
+
+Here we verify the starting conditions of Section~1. The finite witness
+is given by a deterministic sequence of local partitions. Coordinates
+can be recovered by following the partitions. No test for overlap
+between arbitrary pairs of the billions of rectangles is needed.
+
+\subsection{The seed and the two modes of placement}
+
+The program \texttt{make\_seed.py} starts with the unit square and places
+the first 1999 tiles using rational arithmetic. Every step places a tile
+at a corner and partitions the rest of that rectangle with a guillotine
+cut. The program records the chosen rectangle, orientation and direction
+of cut. Of the 1888 free rectangles, take the largest by area as $P$ and
+put the others in a queue. The area sum is checked to be $1/2000$.
+
+The program \texttt{check.cpp} processes the labels $2000,\ldots,M-1$
+in order. When a chosen free rectangle satisfies the row tests, it
+receives a run of consecutive labels. The gaps above all these labels
+and the end are recorded. Otherwise the next label is appended to a
+list reserved for grids. A grid removes the first $rc$ entries from
+the list and places them in a strip cut off $P$ along its shorter side.
+All remaining entries are dealt with at the end. A small rectangle
+can turn directly into a terminal piece, in which case it leaves the
+queue and is fully accounted for in the output. Every box still waiting
+when the last grid is completed is terminal as well.
+
+The rules for choosing a slack, a grid size or a queue priority need
+only specify a reproducible witness. The verifier checks the actual
+fits and cuts. In particular, no estimate for the success of a greedy
+algorithm is used.
+
+\subsection{The staggered grid}
+
+In a strip of width $X$ and height $Y$, take $r$ rows and $c$ columns,
+indexed from zero. Tile $(i,j)$ uses entry $i+jr$ in the list. Its
+width $w_{ij}$ and height $h_{ij}$ decrease in both indices. Set
+\[
+ X_{ij}=X-\sum_{v=j}^{c-1}w_{iv},\qquad
+ Y_{ij}=\sum_{u=0}^{i-1}h_{uj}.
+\]
+Place the tile on $[X_{ij},X_{i,j+1}]\times[Y_{ij},Y_{i+1,j}]$.
+The $X$ coordinates increase up and to the right. The $Y$ coordinates
+increase up and decrease to the right. The fit tests are $X_{00}\ge0$,
+$Y_{r,0}\le Y$. Between two rows a tile in the higher row is separated
+horizontally if its column is farther right, vertically otherwise.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\centering\includegraphics[width=\linewidth]{grid.pdf}\\[2pt]
+\small\color{muted}A grid of labels 10 through 21 and a detail of one interior gap.
+\end{minipage}
+\end{center}
+
+The complete list of gaps consists of the following rectangles:
+\begin{enumerate}
+\item $[X_{i-1,j},X_{i,j}]\times[Y_{i,j},Y_{i,j-1}]$ for
+$1\le i<r$, $1\le j<c$.
+\item $[0,X_{i,0}]\times[Y_{i,0},Y_{i+1,0}]$ on the left, with
+the upper endpoint extended to $Y$ in the final row.
+\item $[X_{r-1,j},X_{r-1,j+1}]\times[Y_{r,j},Y]$ at the top.
+\end{enumerate}
+
+Indeed just before adding row $i$ the region accounted for has a
+staircase upper boundary at heights $Y_{i,0},\ldots,Y_{i,c-1}$. Its
+first step starts at 0. Shift the step boundaries from $X_{i-1,j}$
+to $X_{i,j}$ for $1\le j<c$. The added parts are exactly the rectangles
+in item 1 because the vertical ranges of the step differences are
+disjoint. Place the new row and the strip at its left, giving the
+next staircase. Start at height zero and finish with item 3 and the
+top left extension of item 2. This also proves coverage when a grid
+has a single row or column.
+
+\subsection{Integer enclosures and the terminal ledger}
+
+Use the fixed denominator $Q=2^{112}$. A length known to lie in
+$[l/Q,h/Q]$ is carried as the two integers $(l,h)$. A reciprocal is
+enclosed using its scaled floor and that integer plus one. Addition,
+subtraction, minimum and maximum are evaluated by interval arithmetic.
+Fits use an upper bound for the part to be cut out and a lower bound
+for the available length. All geometry uses the true lengths inside
+the intervals: no rounding slivers are created.
+
+Let $H\le W$ be the sides of a terminal box. If the enclosure certifies
+$60.4T/J<H\le T$ and membership in a specific $I_j$, this is an initial
+ordinary row. All other terminal boxes become initial end pieces. If
+necessary their short side is divided into $\lceil\bar H/T\rceil$ equal
+parts, where the bar denotes an upper bound. Count the long side this
+many times and the short side in total just once.
+
+For a certified ordinary row use
+\[
+ k_-=\max(1,\floor{\underline W/\bar H}),\quad
+ d_j=\floor{Qb_j},\quad
+ \bar e=\bar W-k_-d_{j+20}/Q .
+\]
+Indeed $k_-\le\floor{W/H}$ and each assigned width exceeds $b_{j+20}$.
+Thus $\bar e$ bounds the remaining width for any permitted assignment.
+For each $j$ record the number of rows and the sums
+\[
+ W_j=\sum\bar W,\quad H_j=\sum\bar H,\quad
+ R_j=\sum\max(\bar H,\bar e),\quad S_j=\sum\min(\bar H,\bar e).
+\]
+These sums are stored multiplied by $Q$. The $R_j$ and $S_j$ pay for
+all the prospective ends in \eqref{eq:A}. No assigned label has been
+specified at this point.
+
+The C++ replay uses unsigned 128-bit integers. The sides are at most
+the sides of the unit square up to enclosure errors. Additions of upper
+bounds and products used in geometric tallies are checked. Subtractions
+check the lower endpoint of the minuend against the upper endpoint of
+the subtrahend. The index products used in computing $d_j$ have
+$j\le11J+20$, and $QJ^3/M<2^{128}$. In the grid-size heuristics
+one has $n\le2^{33}$, $r\le305$, and the scaled lengths used for
+estimating counts are at most $2^{80}$. In addition, the replay
+accumulates lower and upper bounds on the entire remaining area at
+scale $2^{158}$, rounding the short and long dimensions outwards at
+scales $2^{90}$ and $2^{68}$ respectively. This is a redundant test.
+It cannot substitute for the local partitions.
+
+\subsection{Results}
+
+Following the seed, 771 grids hold $3{,}894{,}271{,}409$ labels, and
+ordinary prefix rows hold the other $4{,}695{,}661{,}183$. There are
+$4{,}793{,}944{,}137$ initial ordinary rows in 362948 nonempty height
+bins. The program \texttt{certificate.py} computes the maximum
+of the upper bounds \eqref{eq:F} by a sliding sum with arbitrary
+precision integers. A window ending in an empty bin cannot improve
+the preceding sum. The maximum is attained for $j=156060,\ldots,156075$.
+
+\begin{center}
+\begin{minipage}{.98\linewidth}
+\centering\includegraphics[width=\linewidth]{profile.pdf}\\
+\small\color{muted}Upper bounds for the initial load versus $T/b_\ell$
+on a logarithmic scale. The light band shows the range within each
+display interval. The marked maximum is rounded up.
+\end{minipage}
+\end{center}
+
+The following are integer results. Hats designate the certified bounds.
+\[
+\begin{aligned}
+48Q\max_\ell\widehat F_\ell&=215906874954512904299078703712914998,\\
+Q\widehat R_A&=47376735818495903326169375202360,\\
+Q\widehat S_A&=26084501653342441860087214566081 .
+\end{aligned}
+\]
+The latter two include the initial end pieces as well as the prospective
+ends. The reservoir enclosures and these integers imply
+\[
+\begin{aligned}
+ \sqrt M\,x_0 &>0.664826,&
+ \sqrt M\,y_0 &<0.665013,& Mx_0y_0 &<0.442118,\\
+ \max_\ell F_\ell &<0.866295,&
+ R_A &<0.009125,& S_A &<0.005024 .
+\end{aligned}
+\]
+This verifies the hypotheses of the extension proposition and proves the theorem. \hfill$\square$
+
+\subsection{Reproduction}
+
+The companion directory \texttt{verification/round20} contains
+\texttt{run.py}. Run it with \texttt{--full} to generate the seed,
+compile and run the geometric replay, and compare the resulting ledger
+with the included one. The default quick check verifies the seed
+cuts, stored ledger, interface inequalities and scalar bounds. It skips
+the regeneration of the ledger. The full replay requires Python 3.11 or
+later and a C++20 compiler with an unsigned 128-bit integer type and
+checked multiplication. The large computation is confined to Section~9.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{MM} A. Meir and L. Moser.
+\href{https://doi.org/10.1016/S0021-9800(68)80047-X}{On packing of squares and cubes}.
+\emph{J. Combin. Theory} 5 (1968), 126--134.
+\bibitem{Tao} T. Tao. Perfectly packing a square by squares of nearly
+harmonic sidelength. \href{https://arxiv.org/abs/2202.03594}{arXiv:2202.03594v2} (2022).
+\bibitem{ZJ} M. Zhu and A. Jo\'os. Packing $1.35\cdot10^{11}$ rectangles
+into a unit square. \href{https://arxiv.org/abs/2211.10356}{arXiv:2211.10356} (2022).
+\bibitem{Jiang} Y. Jiang. Packing tails of reciprocal rectangles into
+squares of equal area. \href{https://arxiv.org/abs/2609.28791}{arXiv:2609.28791v1} (2026).
+\end{thebibliography}
+\end{document}

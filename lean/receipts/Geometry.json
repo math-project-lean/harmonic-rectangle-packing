@@ -1,0 +1,34 @@
+{
+  "axioms": {
+    "exit": 0,
+    "hash": "8f1ec0a8066b79e49a669c749d83578500388796437442865c8fe6b53d1b2ffd",
+    "seconds": 40.66
+  },
+  "kernel": {
+    "exit": 0,
+    "hash": "81f312232bc64e863ae1c4fec5f5cae6f6bbcac9d9b9d8f881b235d69ee01e94",
+    "seconds": 24.6
+  },
+  "target": "HR.Geometry",
+  "modules": {
+    "HarmonicPacking": {
+      "source": "3338f3f495990a62c0afe4a8ab9c75be8d27937d354b9206395c411419247699",
+      "object": "bd04540f2e3eb769ed3150f31a73612891eb0dba9701c222181e984a2879c357"
+    },
+    "HR.Realization": {
+      "source": "239d71c987f5c4152ae4837f5258bc5d34d477ac67bddbfde97f8e95f3701b89",
+      "object": "83fdac6ccc195eaf500470a1067711f3c2f6955dc4466dc82d241adae969385a"
+    },
+    "HR.Geometry": {
+      "source": "64907910cac46fccc0a20768edb9427564f30342ce8e9542c91df7a5722b291e",
+      "object": "f7b1b4db08256304ce5378846800af3a19a16a58aa206dadb3ac84b0ceb9c8b2"
+    }
+  },
+  "native": false,
+  "tools": {
+    "audit.py": "bedbd020e0fb11b82d467a81bdf8084bd8b70abdec7225974e32d9e0f7d3d1ef",
+    "Review.lean.in": "cf856db9c7e6b61ad1ca9550dcf6729c2fe9348e2777f8bd25ed3ee1391a6ad9",
+    "CheckKernel.lean": "7e870562ea801e9acbbe8b41623978290dfb889fe6dcd0801fb4ae2627aaace3"
+  },
+  "version": "Lean (version 4.35.0-rc3, x86_64-w64-windows-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)"
+}

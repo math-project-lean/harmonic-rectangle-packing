@@ -1,0 +1,11 @@
+HarmonicPacking.unit_square_packing : UnitSquareQuestion
+'HarmonicPacking.unit_square_packing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HR.Fixed.schedule_accepted._native.native_decide.ax_1]
+HarmonicPacking.one_based_packing : GeometricConclusion
+'HarmonicPacking.one_based_packing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ HR.Fixed.schedule_accepted._native.native_decide.ax_1]
+HR\Solved.lean  Lean exit=0  seconds=124.7

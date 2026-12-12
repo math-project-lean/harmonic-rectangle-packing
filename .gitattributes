@@ -1,0 +1,6 @@
+# File hashes cover the original bytes, including line endings.
+* -text
+*.md text eol=lf
+*.pdf binary
+*.xz binary
+*.png binary

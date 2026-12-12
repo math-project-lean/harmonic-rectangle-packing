@@ -1,0 +1,17 @@
+GCC 13.2.0, C++20, -O3 -Wall -Wextra, assertions enabled.
+M = 2^33, J = 45000, denominator = 2^112.
+
+Final geometric replay
+placed 8589934591
+grid_tiles 3894271409 grids 771 rows 38935767
+free_boxes_including_P 8589935251
+free_area_units_2^-158 42535295865112916685687828421282130033 42535295865121697899133196312543603111
+expected_area_units_2^-158 42535295865117307932921825928971026432
+geometry replay complete; run certificate.py for the interface bounds.
+
+Uncompressed LF ledger matches the first run (after newline normalization).
+Ledger length in bytes = 45006173
+Ledger SHA-256 = b90c4a091615dca786d1feead11879afc428634c3280264fcd30a2495afbf5af
+check.cpp SHA-256 = 3f14fed9e8516a6405f23c8237ae9a9db2bb3319a16a720cb4e085a71392463b
+make_seed.py SHA-256 = 92a8f505f3de25cb39407317b8e337f716acd56d0725a30f6d51eb60e15ea173
+Final interface checks use certificate.py and result.json, without clipping.
