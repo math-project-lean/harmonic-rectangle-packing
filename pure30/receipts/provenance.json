@@ -1,0 +1,49 @@
+{
+  "run": "1f1174a1cf220021c340922dd2c96691121fe55d199847fc0fd96ff6f9fb6b4b",
+  "angle_sections": {
+    "definitions": "dbb7660018fee55dbf92c316942d677ce383195ccdcec15fe18631ab88aebba0",
+    "bridge": "ada81c8881bde1f8aeefa5a62909e0edaafc6fec02cfeb9c56ba428af07b8e51",
+    "theorem": "c6d7d95deccaab9b19af024c916d423c2ecc9324924dc8b229e6aad919639d96"
+  },
+  "sources": {
+    "local_sources": 167,
+    "build_units": 54,
+    "assembled_bytes": 6141891421
+  },
+  "reconstruction": {
+    "inputs": {
+      "pure30/emit_lean.py": "2895271a0539f726f290cff30a4783e491f69deb5e6dcc2544a9e3b7bf424363",
+      "pure30/encoding.py": "862901642427561775a1507e5e36fc8da602605b115626eb86665f3bb3791fec",
+      "pure30/evidence.sha256": "b7b18d2dfb32f236e36e87a3279f063b0b34c8f5950e02bdf47ab238ccda0a86",
+      "pure30/raw.sha256": "1a1387834c89dfc0591be63290bbd4f1048f41d3c54b16dbb66983062b158396",
+      "pure30/reconstruct.py": "8ebaf8a990f14b33950bd4898a26d715df2595dd692ee79f94fd22f0b342c593",
+      "pure30/search/binjet.py": "11fbf88aac70cf8feb2abc975ce725a45a20a2dbc5b63d3d574fa8f648645e2d",
+      "pure30/search/coeff.txt": "9f5b9438b56f6af377c4d3422cfc3a9f8fff5c4c763305e82b1cbb00cbcba797",
+      "pure30/search/emit.cpp": "1adad270a07ef329adf9921e9708e25673c7b0a8e07b55ed5bb9fad7a4318c73",
+      "pure30/search/g_k.txt": "36c47ae1ed26d6e2d70ca848f7ac5826ee3dd4d6886e9ed7f792fa8b0bfeb257",
+      "pure30/search/grid.txt": "9b1079c25ced3954d9d1f47a58fe01a18b4c9f73f192c037721c5f9e0514dced",
+      "pure30/search/grids.py": "2c46ab6d13deda844ea9d9bbaa6ce49d7e5237ff631e207e022e6f466a70af33",
+      "pure30/search/head.cpp": "3b7c6dc3338a1a5b5b73c26b82cc262b8592fa76d11799ffe017a051fbe28e96",
+      "pure30/search/leaves.cpp": "57c70c9518c82e6535c0bedb4b5a88fa316420d0a6435d3c0e5d27a971ba93f8",
+      "pure30/search/net.cpp": "60ae01d6f1485a4637bd042b755d246b7883bd307120bb54018789c7090a2569",
+      "pure30/search/panels.py": "d9babb6bf3a23b887802d22709da78f6068c04c80e3f7148b5a5d4d80c50bc68",
+      "pure30/search/rollgen.py": "16537fd52fcacc6b189c940aebe3318d3dee46d61224942d0a18fd546da960f3",
+      "pure30/search/rollout.py": "1da5e896f653ba9c5d1d8bcba42ddf66e9054cd365c65b97bac88574279b78f7",
+      "pure30/search/seed.txt": "4037d6bf6904c4fd471c7102300bdd749f21565566fe67553719e5af730f9fb2",
+      "pure30/search/support.hpp": "3cdd2ea137a8c45c48f88ae951056423d8dc02ecee367e2f0c6ca6e0c3db218f",
+      "pure30/search/wire.hpp": "d417ecabbc539f0437846818b16e6dded89a822b0dee2108b381b16c7c798fe0",
+      "pure30/tables/blocks.txt": "25d67c389219d0a9071be7bb843f724e30e6478913daec2030c248c6b7e607bf",
+      "pure30/tables/jobs.txt": "6b7e75113fac1035fa84e70d59081ed887f83df3e0d65718ab3cfb7c6afc05a8",
+      "pure30/tables/net0.txt": "97742f1f79987eb9fe557b3978ee93bbf9a37ac43198849f0a368c79fd2cedad",
+      "pure30/tables/net2.txt": "7e600d25db8012086d7cd6af6833bae141ba7ce53b4f4c845779cc9076f5bdc4",
+      "pure30/tables/net4.txt": "13a6676cb2c14b02bb48b5b46ec55501e5f6c0d29b871ea5792a1f962a00f086",
+      "pure30/tables/net5.txt": "a5043c30b281abc34a37ccf9b01e88845a0333a73ac141e57893272794fa6cbc",
+      "pure30/tables/roll.txt": "6f3365c6f392b482fb494235862e997e77cfa746683032e280beaff9db32f477"
+    },
+    "raw": 4020,
+    "raw_bytes": 4603513520,
+    "lean": 48,
+    "lean_bytes": 6140873702,
+    "receipt": "97523283228500fe785a771db0cb20e3cbd27678521bf7b53fcc404ae04669c5"
+  }
+}

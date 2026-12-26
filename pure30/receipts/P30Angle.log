@@ -1,0 +1,2 @@
+Mathoverflow34145.rectangles_pack_unit_square : ∃ c, (∀ (n : ℕ), (c.rect n).toSet ⊆ unitSquare) ∧ c.IsPacking
+'Mathoverflow34145.rectangles_pack_unit_square' depends on axioms: [propext, Classical.choice, Quot.sound]

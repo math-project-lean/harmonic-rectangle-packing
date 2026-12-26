@@ -2,21 +2,23 @@
 
 ## 정리와 읽는 순서
 
-1. [README](README.md)와 [English overview](README.en.md)에서 명제와 검증 범위를 확인한다.
-2. [한국어 풀이](SOLUTION_KO.md) 또는 [영어 논문](output/pdf/packing_en.pdf) §§1–8에서 시작 조건과 무한 확장을, §9에서 시작 상태의 구성을 읽는다.
-3. [문제 정의](lean/HarmonicPacking.lean)에서 번호는 `k+1`이다. [기하 표현](lean/HR/Geometry.lean)은 `n≥1`을 직접 쓰며 내부의 서로소성과 남은 집합의 측도까지 포함한다. [두 최종 정리](lean/HR/Solved.lean)가 진입점이다.
-4. [모듈 안내](lean/README_KO.md)에서 [유한 검증기의 정확성](lean/HR/FrameProof.lean), [시작 조건](lean/HR/Seed.lean), [확장](lean/HR/Extension.lean), [극한](lean/HR/Limit.lean)의 관계를 확인한다.
-5. [논문 재현 안내](verification/round20/README.md)와 [Lean 검사 기록](lean/receipts/)에 각 계산의 실행 방법과 결과가 있다. `.lake/`, `lean/build/`, `temp/`는 생성 디렉터리다.
+1. [한국어 안내](README.md)와 [English overview](README.en.md)에서 정리와 검증 범위를 확인한다. [논문](output/pdf/packing_ko.pdf)과 [Markdown 풀이](SOLUTION_KO.md)는 수학적 논증의 배경을 설명한다.
+2. [문제 정의](lean/HarmonicPacking.lean)에서 내부 인덱스 `k`는 실제 번호 `k+1`을 나타낸다. [기하학적 표현](lean/HR/Geometry.lean)은 번호를 1부터 세고, 닫힌 직사각형의 포함과 내부의 서로소성, 남은 부분의 측도 0을 명시한다.
+3. [순수 Lean 증명 해설](pure30/METHOD_KO.md)과 [마지막 단계](pure30/receipts/Answer.lean)를 읽는다. [절단표](lean/P30/Close.lean), [부하 조건](lean/P30/Roll.lean), [재배열](lean/P30/Matrix.lean)을 [Assembly](lean/P30/Assembly.lean)에서 합친다. [Complete](lean/P30/Complete.lean)와 [Finish](lean/P30/Finish.lean)가 실제 분할에서 [시작 조건](lean/HR/Seed.lean)을 얻는다.
+4. [무한 확장](lean/HR/Extension.lean)과 [콤팩트성](lean/HR/Limit.lean)으로 모든 번호에 동시에 맞는 배치를 얻는다. [별도 적용](lean/P30/Angle.lean)은 위치와 회전각을 쓰는 명제까지 다룬다.
+5. [재현 안내](pure30/README_KO.md), [빌드 기록](pure30/receipts/run.json), [두 정리의 공리](pure30/receipts/P30Answer.log), [독립 커널 재검사](pure30/receipts/replay.log)를 함께 확인한다. 두 정리와 회전각 명제 모두 표준 세 공리만 사용한다.
 
-## 핵심 구분
+## 검증 경로
 
-- 처음 1,999장은 유리수 절단으로 검증하고, 다음 단계에서 첫 8,589,934,591장을 모두 배치한다. 잔여 넓이만으로는 이후 배정 가능성이 따라오지 않는다. 연속 16개 높이 구간의 폭 상계와 끝조각의 두 변 합을 함께 제어한다.
-- 논문은 112비트 구간의 771개 격자를, Lean은 80비트 구간의 772개 격자를 사용한다. 각 증인은 같은 충분조건을 만족하지만 집계값은 서로 다르다.
-- [HR.of_checkInstance](lean/HR/Conclusion.lean)는 명시적 유한 판정을 가정한다. 이 판정을 [별도 정리](lean/HR/Evaluated.lean)에서 `native_decide`로 증명한다. 두 최종 정리는 해당 계산에 한해 Lean 컴파일러와 런타임을 신뢰한다. [공리 목록](lean/receipts/Solved-axioms.txt)을 참조한다.
-- 86개 모듈의 선언 3,208개를 조사했다. 3,189개를 커널에서 재검사했고, 컴파일러의 재귀 보조 정의 19개는 원본과 대응을 확인했다.
+루트에서 Python 3.11 이상으로 `python -B verify.py`를 실행하면 공개 파일과 기록을 대조한다. 대형 수치 입력을 만들거나 Lean을 실행하지 않는다. [최종 적용 열람본](pure30/receipts/Answer.lean)의 해시도 이번 빌드의 실제 입력과 대조한다.
 
-## 검증과 유지보수
+순수 Lean 빌드는 `lake exe cache get` → `python -B -X utf8 pure30/reconstruct.py` → `python -B -X utf8 pure30/build.py --packages .lake/packages --jobs 5` 순서로 실행한다. `--packages`로 독립 저장소의 의존성 위치를 지정한다. 복원 도중에는 충분한 디스크 공간이 필요하다. 생성 후 `python -B -X utf8 pure30/audit.py recorded`로 원본 해시와 보관 기록을 비교할 수 있다. 새 빌드의 독립 재검사는 [상세 안내](pure30/README_KO.md)를 따른다.
 
-루트에서 `python -B verify.py`로 배포본을 검사한다. 이 검사는 저장한 결과와 소스의 일관성을 조사한다. 새로운 전체 Lean 검증은 `lake exe cache get` 후 `python -B lean/verify.py build`로 실행한다. 유한 판정만 약 4시간 27분이 걸린 기록이 있다. 표준 공리 부분은 `python -B lean/verify.py math`로 검사한다.
+- [논문](verification/round20/README.md)은 112비트 구간과 격자 771개를 사용한다. [기존 Lean 증명](lean/README_KO.md)은 80비트 구간과 격자 772개를 사용한다. 순수 Lean 증명은 [별도의 절단표와 비용 상계](pure30/METHOD_KO.md)를 사용한다. 세 배치의 집계값을 서로 바꾸어 쓰지 않는다.
+- [기존 계산 정리](lean/HR/Evaluated.lean)만 `native_decide`로 유한 판정 한 건을 처리한다. 이 경로의 [최종 정리](lean/HR/Solved.lean)는 그 계산 공리에 의존한다. 기존 증명의 전체 실행 명령은 `python -B lean/verify.py build`다. 순수 Lean 증명과 같은 정리 이름을 사용하므로 별도로 빌드한다.
 
-기존 증명 소스는 바이트 단위로 고정되어 있다. 줄바꿈을 자동 변환하면 소스 해시가 바뀐다. 증명 변경 시 검증 기록을 이전 결과와 구별하고 관련 검사를 다시 수행한다. `SHA256SUMS.txt`는 자기 자신을 제외한 공개 파일의 해시 목록이다. 버전 일치 확인용이며 별도 서명이 아니다.
+## 유지보수
+
+- `.lake/`, `lean/build/`, `lean/P30/Evidence/`, `pure30/raw/`, `temp/`는 생성 경로다. 일반적인 탐색에서는 큰 수치표를 열 필요가 없다.
+- [수치 소스 해시](pure30/evidence.sha256)와 [원시 표 해시](pure30/raw.sha256)는 복원 결과를 식별한다. [배포 해시 목록](SHA256SUMS.txt)은 자기 자신을 제외한 공개 파일에 대한 버전 대조용이다.
+- 소스와 기록은 줄바꿈을 포함한 바이트 단위로 고정한다. 코드나 증명 입력을 바꾸면 예전 기록의 적용 범위를 유지하고 변경된 부분에 대한 새 실행 근거를 구분해 남긴다.

@@ -18,6 +18,9 @@ __pycache__/
 *.aux
 *.log
 !/lean/receipts/*.log
+!/pure30/receipts/*.log
+/lean/P30/Evidence/
+/pure30/raw/
 *.out
 *.toc
 *.synctex.gz

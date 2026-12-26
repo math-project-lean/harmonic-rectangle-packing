@@ -1,0 +1,71 @@
+{
+  "manifest": "b7b18d2dfb32f236e36e87a3279f063b0b34c8f5950e02bdf47ab238ccda0a86",
+  "files": 48,
+  "phases": [
+    {
+      "name": "compile-head",
+      "seconds": 7.815
+    },
+    {
+      "name": "compile-emit",
+      "seconds": 2.257
+    },
+    {
+      "name": "compile-leaves",
+      "seconds": 3.441
+    },
+    {
+      "name": "compile-net",
+      "seconds": 3.58
+    },
+    {
+      "name": "head",
+      "seconds": 1.345
+    },
+    {
+      "name": "emit",
+      "seconds": 26.885
+    },
+    {
+      "name": "grids",
+      "seconds": 10.702
+    },
+    {
+      "name": "panels",
+      "seconds": 40.181
+    },
+    {
+      "name": "binjet",
+      "seconds": 5.46
+    },
+    {
+      "name": "leaves",
+      "seconds": 18.42
+    },
+    {
+      "name": "rollout",
+      "seconds": 2.632
+    },
+    {
+      "name": "net0",
+      "seconds": 14.714
+    },
+    {
+      "name": "net2",
+      "seconds": 9.997
+    },
+    {
+      "name": "net4",
+      "seconds": 9.44
+    },
+    {
+      "name": "net5",
+      "seconds": 9.132
+    },
+    {
+      "name": "encode",
+      "seconds": 36.928
+    }
+  ],
+  "seconds": 209.453
+}

@@ -1,0 +1,109 @@
+   23.24s begin 54 workers 5 free MiB (28485, 13934)
+   23.25s start P30Core free MiB (28485, 13933)
+  105.35s finish P30Core 82.098 exit 0 remaining 53
+  105.36s start P30Checks free MiB (28411, 13874)
+  106.86s start P30Net0_0 free MiB (26956, 13738)
+  108.36s start P30Net0_70 free MiB (25551, 13290)
+  109.86s start P30Net0_148 free MiB (24877, 12272)
+  111.36s start P30Net0_265 free MiB (22945, 12030)
+  154.25s finish P30Checks 48.887 exit 0 remaining 52
+  154.26s start P30Net2_0 free MiB (16209, 10549)
+  162.39s finish P30Net0_265 50.748 exit 0 remaining 51
+  162.40s start P30Net2_147 free MiB (16206, 10767)
+  162.91s finish P30Net0_0 55.754 exit 0 remaining 50
+  162.92s start P30Net4_0 free MiB (19161, 11045)
+  164.85s finish P30Net0_70 56.229 exit 0 remaining 49
+  164.85s start P30Net4_140 free MiB (21632, 11470)
+  167.37s finish P30Net0_148 57.243 exit 0 remaining 48
+  167.38s start P30Net0 free MiB (20561, 12118)
+  179.20s finish P30Net0 11.821 exit 0 remaining 47
+  179.20s start P30Net5_0 free MiB (17070, 11358)
+  192.09s finish P30Net4_140 27.147 exit 0 remaining 46
+  192.09s start P30Net5_140 free MiB (16650, 10967)
+  197.22s finish P30Net2_147 34.678 exit 0 remaining 45
+  197.22s start P30Round free MiB (16728, 11030)
+  209.06s finish P30Net2_0 54.523 exit 0 remaining 44
+  209.07s start P30Net2 free MiB (16757, 11067)
+  216.92s finish P30Net4_0 53.73 exit 0 remaining 43
+  216.92s start P30Net4 free MiB (16685, 11367)
+  219.03s finish P30Net5_140 26.838 exit 0 remaining 42
+  219.03s start P30Start free MiB (17569, 11578)
+  221.24s finish P30Net2 12.171 exit 0 remaining 41
+  228.10s finish P30Net4 11.178 exit 0 remaining 40
+  228.10s start P30Credit4_0 free MiB (18860, 11269)
+  229.60s start P30Credit4_63 free MiB (18543, 10801)
+  230.66s finish P30Net5_0 51.18 exit 0 remaining 39
+  230.66s start P30Net5 free MiB (20641, 11244)
+  242.90s finish P30Net5 12.229 exit 0 remaining 38
+  242.90s start P30Maps free MiB (15348, 10232)
+  252.36s finish P30Start 33.316 exit 0 remaining 37
+  252.37s start P30Credit4_126 free MiB (14527, 10504)
+  256.86s finish P30Round 59.632 exit 0 remaining 36
+  256.86s start P30Tail free MiB (15959, 10740)
+  257.32s finish P30Maps 14.418 exit 0 remaining 35
+  257.32s start P30Packs0 free MiB (19718, 11444)
+  293.65s finish P30Tail 36.772 exit 0 remaining 34
+  293.65s start P30Logic free MiB (14443, 9970)
+  332.07s finish P30Logic 38.421 exit 0 remaining 33
+  332.08s start P30Packs12 free MiB (13167, 8353)
+  342.05s finish P30Credit4_0 113.795 exit 0 remaining 32
+  342.06s start P30Packs24 free MiB (13181, 9355)
+  343.32s finish P30Credit4_63 113.566 exit 0 remaining 31
+  343.32s start P30Packs36 free MiB (16403, 10000)
+  364.53s finish P30Credit4_126 112.004 exit 0 remaining 30
+  364.53s start P30Packs48 free MiB (10314, 8507)
+  427.76s finish P30Packs0 170.132 exit 0 remaining 29
+  427.76s start P30Packs60 free MiB (10744, 8859)
+  512.72s finish P30Packs12 180.371 exit 0 remaining 28
+  512.72s start P30Packs72 free MiB (10106, 8198)
+  525.54s finish P30Packs24 183.222 exit 0 remaining 27
+  525.55s start P30Packs84 free MiB (10665, 8802)
+  526.76s finish P30Packs36 183.181 exit 0 remaining 26
+  526.76s start P30Packs96 free MiB (14716, 9328)
+  543.84s finish P30Packs48 179.058 exit 0 remaining 25
+  543.85s start P30Packs108 free MiB (11384, 9655)
+  604.39s finish P30Packs60 176.384 exit 0 remaining 24
+  604.39s start P30Packs120 free MiB (10749, 8966)
+  697.48s finish P30Packs72 184.486 exit 0 remaining 23
+  697.48s start P30Packs132 free MiB (9388, 7570)
+  719.40s finish P30Packs84 193.566 exit 0 remaining 22
+  719.41s start P30Packs169 free MiB (10065, 8213)
+  720.09s finish P30Packs96 193.025 exit 0 remaining 21
+  720.09s start P30Packs206 free MiB (14257, 8922)
+  736.11s finish P30Packs108 192.012 exit 0 remaining 20
+  736.11s start P30Credit5_0 free MiB (11740, 10127)
+  780.57s finish P30Packs120 175.91 exit 0 remaining 19
+  780.57s start P30Credit5_63 free MiB (11721, 9147)
+  849.11s finish P30Credit5_0 112.828 exit 0 remaining 18
+  849.11s start P30Credit5_126 free MiB (11324, 8633)
+  861.63s finish P30Packs132 163.787 exit 0 remaining 17
+  861.64s start P30Packs243 free MiB (12695, 9103)
+  883.70s finish P30Packs169 163.878 exit 0 remaining 16
+  883.70s start P30Packs284 free MiB (12421, 8893)
+  887.01s finish P30Packs206 166.527 exit 0 remaining 15
+  887.02s start P30Packs324 free MiB (17336, 10560)
+  897.62s finish P30Credit5_63 116.886 exit 0 remaining 14
+  897.62s start P30Packs333 free MiB (12843, 10386)
+  961.73s finish P30Credit5_126 112.469 exit 0 remaining 13
+  961.73s start P30Packs342 free MiB (10732, 9053)
+  962.79s finish P30Packs243 100.89 exit 0 remaining 12
+  962.79s start P30Packs351 free MiB (15657, 10519)
+  978.69s finish P30Packs284 94.719 exit 0 remaining 11
+  978.69s start P30Packs360 free MiB (11529, 9972)
+  988.43s finish P30Packs333 90.731 exit 0 remaining 10
+  988.44s start P30Packs369 free MiB (12554, 10971)
+  989.92s finish P30Packs324 102.826 exit 0 remaining 9
+  989.92s start P30Packs378 free MiB (16186, 11307)
+ 1060.72s finish P30Packs351 97.847 exit 0 remaining 8
+ 1060.73s start P30Packs394 free MiB (12177, 10562)
+ 1062.59s finish P30Packs342 100.769 exit 0 remaining 7
+ 1062.60s start P30Ends free MiB (16049, 10864)
+ 1067.29s finish P30Packs378 77.184 exit 0 remaining 6
+ 1067.29s start P30Packs410 free MiB (12671, 11088)
+ 1081.50s finish P30Packs369 92.96 exit 0 remaining 5
+ 1082.24s finish P30Packs360 103.47 exit 0 remaining 4
+ 1085.11s finish P30Packs410 17.812 exit 0 remaining 3
+ 1096.54s finish P30Ends 33.909 exit 0 remaining 2
+ 1120.33s finish P30Packs394 59.467 exit 0 remaining 1
+ 1120.33s start P30Answer free MiB (29147, 14293)
+ 1148.43s finish P30Answer 28.098 exit 0 remaining 0

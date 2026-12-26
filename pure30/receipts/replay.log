@@ -1,0 +1,126 @@
+BEGIN modules 55 external imports 57 replay true
+REPLAY GRAPH 21 common, 32 independent, 2 final
+replayed P30Core 1586 declarations 1702 ms
+replayed P30Checks 1568 declarations 1676 ms
+replayed P30Start 458 declarations 13580 ms
+replayed P30Round 393 declarations 1300 ms
+replayed P30Tail 714 declarations 1999 ms
+replayed P30Logic 130 declarations 172 ms
+replayed P30Net0_0 70 declarations 323 ms
+replayed P30Net0_70 78 declarations 61 ms
+replayed P30Net0_148 117 declarations 6 ms
+replayed P30Net0_265 148 declarations 111 ms
+replayed P30Net0 1 declarations 5 ms
+replayed P30Net2_0 147 declarations 4 ms
+replayed P30Net2_147 183 declarations 5 ms
+replayed P30Net2 1 declarations 1 ms
+replayed P30Net4_0 140 declarations 13 ms
+replayed P30Net4_140 90 declarations 8 ms
+replayed P30Net4 1 declarations 1 ms
+replayed P30Net5_0 140 declarations 11 ms
+replayed P30Net5_140 90 declarations 9 ms
+replayed P30Net5 1 declarations 1 ms
+replayed P30Maps 3 declarations 0 ms
+replayed P30Ends 675 declarations 80334 ms
+replayed P30Packs0 989 declarations 815142 ms
+replayed P30Packs36 982 declarations 835349 ms
+replayed P30Packs12 982 declarations 843963 ms
+replayed P30Packs24 982 declarations 844218 ms
+replayed P30Packs48 975 declarations 988809 ms
+replayed P30Packs60 970 declarations 1482170 ms
+replayed P30Packs72 980 declarations 1695735 ms
+replayed P30Packs96 982 declarations 1721885 ms
+replayed P30Packs84 982 declarations 1744451 ms
+replayed P30Packs108 982 declarations 1812964 ms
+replayed P30Packs132 1256 declarations 465579 ms
+replayed P30Packs206 1256 declarations 477761 ms
+replayed P30Packs169 1256 declarations 450298 ms
+replayed P30Packs243 1023 declarations 249523 ms
+replayed P30Packs120 938 declarations 1518467 ms
+replayed P30Packs333 868 declarations 911650 ms
+replayed P30Packs284 993 declarations 145092 ms
+replayed P30Packs324 1297 declarations 972614 ms
+replayed P30Packs378 1016 declarations 153945 ms
+replayed P30Packs351 861 declarations 1047504 ms
+replayed P30Packs410 732 declarations 7457 ms
+replayed P30Packs342 1029 declarations 1161872 ms
+replayed P30Credit4_126 503 declarations 149242 ms
+replayed P30Packs394 485 declarations 72740 ms
+replayed P30Credit5_63 503 declarations 119693 ms
+replayed P30Credit5_0 503 declarations 93495 ms
+replayed P30Packs369 796 declarations 386847 ms
+replayed P30Packs360 910 declarations 417789 ms
+replayed P30Credit4_63 503 declarations 63167 ms
+replayed P30Credit4_0 503 declarations 60711 ms
+replayed P30Credit5_126 503 declarations 51093 ms
+ALL 53 PARENT SIGNATURES AND VALUES MATCH
+replayed P30Answer 59 declarations 83 ms
+replayed P30Angle 54 declarations 23 ms
+ok P30Core 1586 declarations
+ok P30Checks 1568 declarations
+ok P30Start 458 declarations
+ok P30Round 393 declarations
+ok P30Tail 714 declarations
+ok P30Logic 130 declarations
+ok P30Net0_0 70 declarations
+ok P30Net0_70 78 declarations
+ok P30Net0_148 117 declarations
+ok P30Net0_265 148 declarations
+ok P30Net0 1 declarations
+ok P30Net2_0 147 declarations
+ok P30Net2_147 183 declarations
+ok P30Net2 1 declarations
+ok P30Net4_0 140 declarations
+ok P30Net4_140 90 declarations
+ok P30Net4 1 declarations
+ok P30Net5_0 140 declarations
+ok P30Net5_140 90 declarations
+ok P30Net5 1 declarations
+ok P30Maps 3 declarations
+ok P30Ends 675 declarations
+ok P30Packs0 989 declarations
+ok P30Packs12 982 declarations
+ok P30Packs24 982 declarations
+ok P30Packs36 982 declarations
+ok P30Packs48 975 declarations
+ok P30Packs60 970 declarations
+ok P30Packs72 980 declarations
+ok P30Packs84 982 declarations
+ok P30Packs96 982 declarations
+ok P30Packs108 982 declarations
+ok P30Packs120 938 declarations
+ok P30Packs132 1256 declarations
+ok P30Packs169 1256 declarations
+ok P30Packs206 1256 declarations
+ok P30Packs243 1023 declarations
+ok P30Packs284 993 declarations
+ok P30Packs324 1297 declarations
+ok P30Packs333 868 declarations
+ok P30Packs342 1029 declarations
+ok P30Packs351 861 declarations
+ok P30Packs360 910 declarations
+ok P30Packs369 796 declarations
+ok P30Packs378 1016 declarations
+ok P30Packs394 485 declarations
+ok P30Packs410 732 declarations
+ok P30Credit4_0 503 declarations
+ok P30Credit4_63 503 declarations
+ok P30Credit4_126 503 declarations
+ok P30Credit5_0 503 declarations
+ok P30Credit5_63 503 declarations
+ok P30Credit5_126 503 declarations
+ok P30Answer 59 declarations
+ok P30Angle 54 declarations
+DECLARATIONS 34387 THEOREMS 21487 CHECKED 34368 VALUES 34171
+LOCAL_AXIOMS 0 PAIRED_COMPILER_RECURSIONS 19 #[P30.productAux._unsafe_rec, HR.Fixed.Tally.scoreN._unsafe_rec, P30.pathAux._unsafe_rec, P30.Bank.atKey._unsafe_rec, P30.pathOK._unsafe_rec, P30.Literal.decode._unsafe_rec, P30.glue._unsafe_rec, HR.q._unsafe_rec, P30.scanAux._unsafe_rec, HR.Fixed.seek._unsafe_rec, _private.P30Core.0.P30.Literal.bank._unsafe_rec, P30.copies._unsafe_rec, P30.columnIds._unsafe_rec, HR.Start.Tree.tiles._unsafe_rec, P30.unpack._unsafe_rec, HR.Start.Tree.valid._unsafe_rec, HR.Start.Tree.gaps._unsafe_rec, HR.Start.radix._unsafe_rec, _private.P30Tail.0.HR.poolInterval._unsafe_rec]
+TYPE P30.Evidence.answer : HarmonicPacking.UnitSquareQuestion
+TYPE HarmonicPacking.unit_square_packing : HarmonicPacking.UnitSquareQuestion
+TYPE HarmonicPacking.one_based_packing : HarmonicPacking.GeometricConclusion
+REACHABLE 76134 AXIOMS #[Quot.sound, Classical.choice, propext]
+TYPE Mathoverflow34145.rectangles_pack_unit_square : closed configuration goal
+REACHABLE 76402 AXIOMS #[Quot.sound, Classical.choice, propext]
+TYPE_AND_VALUE_CLOSURE
+REACHABLE 82234 AXIOMS #[Quot.sound, Classical.choice, propext]
+COMPILER_COMPANION_CLOSURE (syntax only)
+REACHABLE 3066 AXIOMS #[Quot.sound, Classical.choice, propext]
+KERNEL PASS

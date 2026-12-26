@@ -2,7 +2,9 @@
 
 This validates stored evidence. It does not run Lean or rebuild the large geometry.
 """
+from contextlib import redirect_stdout
 from hashlib import file_digest
+from io import StringIO
 import json
 from pathlib import Path
 import re
@@ -13,6 +15,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parent
 LEAN = ROOT / "lean"
 RECORDS = LEAN / "receipts"
+PURE = ROOT / "pure30"
 
 
 def require(ok, message):
@@ -57,17 +60,70 @@ def integrity():
         require(p.is_relative_to(ROOT) and name not in entries, "Invalid manifest entry")
         require(p.is_file() and sha(p) == value, f"Missing or changed file: {name}")
         entries[name] = value
-    require("lean/HR/Solved.lean" in entries and "output/pdf/packing_en.pdf" in entries,
-            "Incomplete distribution manifest")
+    required = {"lean/HR/Solved.lean", "output/pdf/packing_en.pdf", "pure30/receipts/Answer.lean",
+                "pure30/receipts/replay.json", "pure30/verify_inputs.py", "pure30/reconstruct.py",
+                "pure30/evidence.sha256", "lean/P30/Audit.lean", "lean/P30/Angle.lean"}
+    require(required <= entries.keys(), "Incomplete distribution manifest")
     config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
     manifest = read_json(ROOT / "lake-manifest.json")
     pin = next(p for p in manifest["packages"] if p["name"] == "mathlib")["rev"]
     versions = (RECORDS / "lean-version.txt").read_text(encoding="utf-8").splitlines()
     version = (ROOT / "lean-toolchain").read_text().strip().split(":v")[-1]
     require(config["name"] == manifest["name"] and pin == config["require"][0]["rev"]
+            and (LEAN / "lean-toolchain").read_text(encoding="utf-8-sig").strip()
+            == (ROOT / "lean-toolchain").read_text(encoding="utf-8-sig").strip()
             and versions[1] == "Mathlib " + pin and "version " + version + "," in versions[0],
             "Toolchain or library revision mismatch")
     print(f"SHA-256 matched for {len(entries)} files. Lean {version}, Mathlib {pin}.", flush=True)
+    return pin
+
+
+def pure_records(pin):
+    """Check the archived results without requiring the 48 generated files or any objects."""
+    sys.path.insert(0, str(PURE))
+    try:
+        import audit
+    finally:
+        sys.path.pop(0)
+    records = PURE / "receipts"
+    report = read_json(records / "run.json")
+    groups = report["groups"]
+    units = report["modules"]
+    require(report["tool"]["expected_mathlib"] == report["tool"]["observed_mathlib"] == pin
+            and audit.build.COMMIT in report["tool"]["version"], "Pure Lean toolchain mismatch")
+    require(report["cold"] and report["within_1800"] and report["seconds"] <= 1800
+            and len(groups) == 54 and set(groups) == set(units) == set(report["parents"])
+            and groups["P30Answer"] == ["P30.Evidence.Answer"], "Incomplete pure Lean build")
+    needed = {"P30Answer"}
+    for name in reversed(groups):
+        require(name in needed and units[name]["exit"] == 0 and "error" not in units[name],
+                f"Unexpected or failed unit {name}")
+        for parent in report["parents"][name]:
+            require(units[parent]["end"] <= units[name]["start"], f"Late parent of {name}")
+            needed.add(parent)
+    sources = [item for group in groups.values() for item in group]
+    require(len(sources) == len(set(sources)) == 167 and
+            {audit.layout.path(n) for n in sources} ==
+            {ROOT / p for p in report["inputs"] if p.endswith(".lean")}, "Wrong source set")
+    require(not {"HR.Solved", "HR.Evaluated"}.intersection(sources), "Mixed proof paths")
+    require(sha(records / "Answer.lean") == report["inputs"]["lean/P30/Evidence/Answer.lean"],
+            "Final source snapshot differs from the build input")
+    log = records / "P30Answer.log"
+    require(sha(log) == units["P30Answer"]["log"], "Unexpected pure Lean theorem log")
+    audit.build.validate_output("P30Answer", log.read_text(encoding="utf-8"))
+    for mode in ("inspect", "replay"):
+        record = read_json(records / (mode + ".json"))
+        log = records / (mode + ".log")
+        require(record["mode"] == mode and record["exit"] == 0
+                and record["run"] == sha(records / "run.json") and record["log"] == sha(log)
+                and record["script"] == sha(PURE / "audit.py")
+                and record["checker"] == sha(LEAN / "P30/Audit.lean"),
+                f"Stored pure Lean {mode} record mismatch")
+        audit.checked_angle(records, report, record["angle"])
+        with redirect_stdout(StringIO()):
+            audit.check_log(log, [*groups, "P30Angle"], mode == "replay")
+    print("Matched the pure Lean build, final source, axioms and 55-unit inspection and replay records.",
+          flush=True)
 
 
 def proof_records():
@@ -117,9 +173,11 @@ def run(*args):
 
 if __name__ == "__main__":
     require(__debug__, "Use Python without -O.")
-    integrity()
+    pin = integrity()
+    run("-X", "utf8", "pure30/verify_inputs.py")
+    pure_records(pin)
     proof_records()
     run("lean/make_trace.py")
     run("lean/compare.py", "--recorded")
     run("verification/round20/run.py")
-    print("Offline checks passed. For a fresh Lean proof run python -B lean/verify.py build.")
+    print("Offline checks passed. See README.md for the pure Lean build and optional replay.")

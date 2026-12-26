@@ -1,0 +1,13 @@
+149 small source and manifest hashes match
+412 blocks, R = 11501026269814135103393/2^80, S = 4630001049854449620516/2^80
+net0 413 x 278, 17556833 records on each side
+net2 330 x 330, 13850448 records on each side
+net4 230 x 189, 12329529 records on each side
+net5 230 x 189, 12329529 records on each side
+Read 12 files, 989 literals
+Read 24 files, 2089 literals
+Read 36 files, 3270 literals
+Read 48 files, 4020 literals
+4020 decoded inputs, 4603513520 bytes match the raw manifest
+360448 starts and terminal state checked, peak bound 48632473183206082352256360/(48*2^80) at 195708
+Input checks only. No Lean build or kernel replay.
